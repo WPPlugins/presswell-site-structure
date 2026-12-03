@@ -1,0 +1,21 @@
+/* Appearance › Menus while the managed menu is selected: read-only. */
+#nav-menu-meta .accordion-container,
+#menu-to-edit .item-controls,
+#menu-to-edit .menu-item-settings,
+#nav-menu-footer .major-publishing-actions .delete-action,
+#nav-menu-footer .major-publishing-actions .publishing-action,
+#nav-menu-header .publishing-action,
+.menu-settings,
+.bulk-select-button,
+.drag-instructions {
+  display: none !important;
+}
+
+#menu-to-edit {
+  pointer-events: none;
+}
+
+#menu-to-edit .menu-item-handle {
+  background: #f6f7f7;
+  cursor: default;
+}

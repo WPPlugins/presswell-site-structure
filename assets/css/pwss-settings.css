@@ -1,0 +1,329 @@
+/* Every Presswell plugin screen shares one width. */
+
+.wrap.pwss-settings {
+  max-width: 1000px;
+}
+
+/* Tabs, as in every Presswell plugin. */
+
+.pwss-nav-tab-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pwss-nav-tab-wrapper .nav-tab {
+  align-self: flex-end;
+}
+
+.pwss-nav-tab-wrapper .nav-tab:not(:first-child) {
+  margin-left: 0;
+}
+
+.pwss-tree-settings-table,
+.pwss-roots-table,
+.pwss-crumb-types-table,
+.pwss-crumb-taxonomies-table {
+  margin-top: 12px;
+}
+
+.pwss-roots-table td {
+  vertical-align: middle;
+}
+
+
+.pwss-muted {
+  color: #646970;
+}
+
+.pwss-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pwss-badge.is-success {
+  background: #edfaef;
+  color: #00450c;
+}
+
+.pwss-badge.is-error {
+  background: #fcf0f1;
+  color: #8a2424;
+}
+
+.pwss-badge.is-warning {
+  background: #fcf9e8;
+  color: #614200;
+}
+
+.pwss-badge.is-info {
+  background: #f0f6fc;
+  color: #043959;
+}
+
+.pwss-tree-settings-table + h2 {
+  margin-top: 32px;
+}
+
+.pwss-import-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pwss-import-report th {
+  width: 220px;
+}
+
+.pwss-import-warnings {
+  margin: 0 0 12px;
+}
+
+/* Import dry run: the menu now and after, side by side. */
+
+.pwss-menu-diff-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.pwss-menu-diff-columns h5 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.pwss-menu-diff-list {
+  max-height: 480px;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 0;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+
+.pwss-menu-diff-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px 3px calc(10px + var(--pwss-depth, 0) * 16px);
+  white-space: nowrap;
+}
+
+.pwss-menu-diff-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.pwss-menu-diff-filter {
+  display: inline-block;
+  margin: 0 0 8px;
+}
+
+.pwss-menu-diff:has(.pwss-menu-diff-filter input:checked) li.is-unchanged:not(.is-context) {
+  display: none;
+}
+
+.pwss-menu-diff:has(.pwss-menu-diff-filter input:checked) li.is-context .pwss-menu-diff-label {
+  color: #646970;
+}
+
+.pwss-url-changes {
+  margin-bottom: 8px;
+}
+
+.pwss-crumb-types-table + .pwss-crumb-taxonomies-table {
+  margin-top: 16px;
+}
+/* Debug log viewer: the same in every Presswell plugin. */
+
+.pwss-debug-log {
+  margin-top: 30px;
+}
+
+.pwss-debug-log-loading {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 0;
+}
+
+.pwss-debug-log-loading .spinner {
+  float: none;
+  margin: 0;
+}
+
+/* The hidden attribute alone loses to the display rule above. */
+.pwss-debug-log-loading[hidden],
+.pwss-debug-log-body[hidden] {
+  display: none;
+}
+
+.pwss-debug-log-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.pwss-debug-log-download {
+  margin: 0;
+}
+
+.pwss-debug-log-output {
+  box-sizing: border-box;
+  max-height: 480px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #1d2327;
+  background: #0f1419;
+  color: #e6edf3;
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Debug tab status table */
+
+.pwss-status-table {
+  margin-bottom: 30px;
+}
+
+.pwss-status-table th {
+  width: 260px;
+  font-weight: 600;
+}
+
+.pwss-status-table tr.is-warning td {
+  color: #8a2424;
+}
+
+.pwss-status-table .dashicons-warning {
+  color: #d63638;
+  vertical-align: text-bottom;
+}
+
+/* Debug tab */
+
+.pwss-inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.pwss-checks-table {
+  margin-bottom: 30px;
+}
+
+.pwss-checks-table td:nth-child(2) {
+  width: 110px;
+  white-space: nowrap;
+}
+
+.pwss-checks-table td:nth-child(3) {
+  width: 300px;
+}
+
+.pwss-checks-table tr.is-warning .dashicons-warning {
+  color: #d63638;
+}
+
+.pwss-checks-table tr.is-ok .dashicons-yes {
+  color: #00a32a;
+}
+
+.pwss-check-examples {
+  margin-top: 4px;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.pwss-import-sources {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* Tools tab: sections like every Presswell plugin's, divided by rules. */
+
+.pwss-tools hr {
+  margin: 24px 0 8px;
+}
+
+/* Settings tab: one description under each feature switch. */
+.pwss-feature-description {
+  margin: 2px 0 12px 24px;
+}
+
+/* Root page picker: a search box with a results list under it. */
+
+.pwss-page-picker {
+  position: relative;
+  max-width: 320px;
+}
+
+.pwss-page-picker-search {
+  width: 100%;
+}
+
+.pwss-page-picker-results {
+  position: absolute;
+  z-index: 100;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: 400px;
+  max-height: 280px;
+  margin: 2px 0 0;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pwss-page-picker-results[hidden] {
+  display: none;
+}
+
+.pwss-page-picker-results li {
+  margin: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.pwss-page-picker-results li[aria-selected="true"],
+.pwss-page-picker-results li:hover {
+  background: #f0f6fc;
+}
+
+.pwss-page-picker-results .pwss-page-picker-empty {
+  color: #646970;
+  cursor: default;
+}
+
+.pwss-page-picker-results .pwss-page-picker-empty:hover {
+  background: none;
+}
+
+.pwss-page-picker-result-path {
+  display: block;
+  color: #646970;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pwss-page-picker-path {
+  margin-top: 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

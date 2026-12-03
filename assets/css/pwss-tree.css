@@ -1,0 +1,784 @@
+.pwss-tree-wrap .pwss-list-view-link,
+.pwss-tree-wrap .pwss-trash-link {
+  float: right;
+  /* Floating drops it out of the heading's line; line it up with the other actions. */
+  margin-top: 11px;
+  margin-right: 0;
+}
+
+.pwss-tree-wrap .pwss-trash-link {
+  margin-right: 8px;
+}
+
+.pwss-tree-wrap .pwss-trash-link[hidden] {
+  display: none;
+}
+
+.pwss-tree-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pwss-tree-search {
+  min-width: 240px;
+}
+
+.pwss-tree-status-text {
+  margin-left: auto;
+  color: #646970;
+}
+
+.pwss-tree-notice.hidden {
+  display: none;
+}
+
+.pwss-tree {
+  position: relative;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.pwss-tree-loading,
+.pwss-tree-empty {
+  margin: 0;
+  padding: 16px;
+  color: #646970;
+}
+
+.pwss-tree-loading .spinner {
+  float: none;
+  margin: 0 8px 0 0;
+}
+
+.pwss-tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwss-row {
+  --pwss-level: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 52px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  border-bottom: 1px solid #dcdcde;
+  /* Off-screen rows skip layout and paint, which keeps fully expanded large trees responsive. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+}
+
+/* The select column: a gray cell down the left edge, like a list table's check column. */
+.pwss-row-select,
+.pwss-bulk-select {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  /* margin-right: 8px; */
+  /* border-right: 1px solid #c3c4c7; */
+  background: #f6f7f7;
+}
+
+.pwss-row-select input,
+.pwss-bulk-select input {
+  margin: 0 !important;
+}
+
+/* Indentation starts after the select column. Scoped to the row so it outranks the
+   margin resets on the caret, spacer, and handle. */
+.pwss-row .pwss-row-indent {
+  margin-left: calc(var(--pwss-level) * 24px);
+}
+
+/* Term trees have no select column. */
+.pwss-tree.is-not-selectable .pwss-row,
+.pwss-bulk-bar.is-plain {
+  padding-left: 12px;
+}
+
+.pwss-row[aria-selected="true"],
+.pwss-row[aria-selected="true"] .pwss-row-select {
+  background: #f0f6fc;
+}
+
+.pwss-bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px 0 0;
+  border: 1px solid #c3c4c7;
+  border-bottom: 1px solid #dcdcde;
+  /* background: #fff; */
+  background: #f6f7f7;
+}
+
+.pwss-bulk-bar .pwss-bulk-select {
+  margin-right: 4px;
+}
+
+.pwss-bulk-bar + .pwss-tree {
+  border-top: 0;
+}
+
+/* The header's slim buttons, without their heading offsets. Core sets those for the
+   pressed state too (.wrap .page-title-action:active), so match its specificity. */
+.wrap .pwss-bulk-bar .page-title-action,
+.wrap .pwss-bulk-bar .page-title-action:active {
+  top: 0;
+  margin: 0;
+}
+
+.pwss-bulk-bar [hidden] {
+  display: none !important;
+}
+
+.pwss-bulk-count {
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.pwss-tree-expand-tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.pwss-row:last-child {
+  border-bottom: 0;
+}
+
+.pwss-row:not([aria-selected="true"]):hover {
+  background: #f6f7f7;
+}
+
+.pwss-row:focus {
+  outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+  outline-offset: -2px;
+}
+
+.pwss-row.is-match .pwss-row-title {
+  font-weight: 600;
+}
+
+.pwss-row.is-dragging {
+  opacity: 0.4;
+}
+
+.pwss-row-handle {
+  /* Core admin CSS positions and disables decorative spans in tree items; keep the handle usable. */
+  position: static !important;
+  pointer-events: auto !important;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #a7aaad;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pwss-row:hover .pwss-row-handle {
+  color: #50575e;
+}
+
+.pwss-is-dragging,
+.pwss-is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.pwss-row-toggle,
+.pwss-row-toggle-spacer {
+  position: static !important;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #50575e;
+  cursor: pointer;
+}
+
+.pwss-row-toggle:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pwss-row-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pwss-row-thumb {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: #f0f0f1;
+}
+
+.pwss-row-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pwss-row-title {
+  overflow: hidden;
+  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pwss-row-title:not([href]) {
+  color: #1d2327;
+}
+
+.pwss-row-title mark {
+  background: #fcf9e8;
+  color: inherit;
+}
+
+.pwss-row:not(.is-publish) .pwss-row-title {
+  color: #50575e;
+}
+
+.pwss-row-states {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.pwss-row-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  color: #646970;
+}
+
+.pwss-row-count {
+  flex: none;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: #f0f0f1;
+  color: #646970;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.pwss-row-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+/* View, row buttons, and the actions menu: a row of 28px icons, always shown. */
+.pwss-row-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  color: #8c8f94;
+  text-decoration: none;
+}
+
+.pwss-row-view[hidden] {
+  display: none;
+}
+
+.pwss-row-view:hover,
+.pwss-row-view:focus {
+  background: #f0f0f1;
+  color: #50575e;
+}
+
+.pwss-row-more,
+.pwss-row-more:hover,
+.pwss-row-more:focus {
+  text-decoration: none;
+}
+
+.pwss-row-more {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: #50575e;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pwss-row-more:hover {
+  background: #f0f0f1;
+}
+
+/* Buttons beside the actions menu, from row details (a featured post's star). */
+.pwss-row-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.pwss-row-buttons:empty {
+  display: none;
+}
+
+.pwss-row-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: #8c8f94;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pwss-row-button:hover {
+  background: #f0f0f1;
+  color: #50575e;
+}
+
+.pwss-row-button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.pwss-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.pwss-badge.is-warning {
+  background: #fcf9e8;
+  color: #614200;
+}
+
+.pwss-drop-indicator {
+  position: absolute;
+  right: 12px;
+  height: 2px;
+  background: var(--wp-admin-theme-color, #2271b1);
+  pointer-events: none;
+}
+
+.pwss-drop-indicator::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.pwss-drop-indicator.is-invalid {
+  background: #d63638;
+}
+
+.pwss-drag-ghost {
+  position: fixed;
+  z-index: 100000;
+  max-width: 320px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #1d2327;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.pwss-actions-menu {
+  position: absolute;
+  z-index: 100000;
+  min-width: 200px;
+  padding: 4px 0;
+  border: 1px solid #c3c4c7;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.pwss-actions-item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: #1d2327;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pwss-actions-item:hover,
+.pwss-actions-item:focus {
+  background: var(--wp-admin-theme-color, #2271b1);
+  box-shadow: none;
+  border-radius: 0;
+  color: #fff;
+  outline: none;
+}
+
+.pwss-actions-item:disabled {
+  background: none;
+  color: #a7aaad;
+  cursor: default;
+}
+
+.pwss-actions-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: #f0f0f1;
+}
+
+.pwss-dialog,
+.pwss-move-dialog {
+  width: min(800px, calc(100vw - 32px));
+  padding: 16px 24px;
+  border: 1px solid #c3c4c7;
+  border-radius: 2px;
+}
+
+.pwss-dialog::backdrop,
+.pwss-move-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.pwss-dialog-title,
+.pwss-move-title {
+  margin-top: 0;
+}
+
+.pwss-move-results {
+  max-height: 260px;
+  margin: 0 0 12px;
+  overflow-y: auto;
+  border: 1px solid #c3c4c7;
+}
+
+.pwss-move-option {
+  margin: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.pwss-move-option:hover,
+.pwss-move-option:focus {
+  background: #f0f0f1;
+  outline: none;
+}
+
+.pwss-move-option[aria-selected="true"] {
+  background: var(--wp-admin-theme-color, #2271b1);
+  color: #fff;
+}
+
+.pwss-move-position {
+  display: flex;
+  gap: 16px;
+}
+
+.pwss-move-position legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.pwss-dialog-error,
+.pwss-move-error {
+  color: #d63638;
+}
+
+.pwss-dialog-error:empty,
+.pwss-move-error:empty {
+  display: none;
+}
+
+.pwss-dialog-buttons,
+.pwss-move-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pwss-actions-item.is-danger {
+  color: #b32d2e;
+}
+
+.pwss-actions-item.is-danger:hover,
+.pwss-actions-item.is-danger:focus {
+  background: #b32d2e;
+  color: #fff;
+}
+
+.pwss-notice-action {
+  margin-left: 4px;
+}
+
+.pwss-field {
+  margin: 0 0 12px;
+}
+
+.pwss-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.pwss-field-check label {
+  margin-top: 26px;
+  font-weight: 400;
+}
+
+.pwss-field[hidden] {
+  display: none;
+}
+
+.pwss-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.pwss-field-row .pwss-field {
+  flex: 1 1 200px;
+}
+
+.pwss-field select,
+.pwss-field input[type="datetime-local"],
+.pwss-field input[type="text"] {
+  width: 100%;
+  max-width: none;
+}
+
+.pwss-dialog-loading .spinner {
+  float: none;
+  margin: 0;
+}
+
+.pwss-dialog-loading[hidden] {
+  display: none;
+}
+
+.pwss-create-titles {
+  margin: 0 0 12px;
+}
+
+.pwss-create-title-list {
+  max-height: 260px;
+  margin: 0 0 8px 0;
+  overflow-y: auto;
+}
+
+.pwss-create-title-list li {
+  margin-bottom: 6px;
+}
+
+@media screen and (max-width: 782px) {
+  .pwss-row {
+    height: 48px;
+    padding-left: 0;
+  }
+
+  .pwss-row .pwss-row-indent {
+    margin-left: calc(var(--pwss-level) * 16px);
+  }
+
+  .pwss-row-count {
+    display: none;
+  }
+}
+
+.pwss-row.is-link .pwss-row-title {
+  color: #1d2327;
+  cursor: pointer;
+}
+
+.pwss-row.is-link .pwss-row-title:hover {
+  color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.pwss-tree-show-hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pwss-tree-show-hidden[hidden] {
+  display: none;
+}
+
+/* Shown only while "Show hidden" is on. */
+.pwss-row.is-tree-hidden .pwss-row-main {
+  opacity: 0.6;
+}
+
+
+.pwss-menu-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #646970;
+}
+
+.pwss-menu-sync-label.is-error {
+  color: #b32d2e;
+}
+
+.pwss-edit-section {
+  margin: 0 0 12px;
+}
+
+.pwss-edit-section[hidden] {
+  display: none;
+}
+
+.pwss-edit-section hr {
+  margin: 16px 0 16px;
+  border: 0;
+  border-top: 1px solid #dcdcde;
+}
+
+.pwss-edit-section-title {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pwss-term-checklist {
+  overflow-y: auto;
+  max-height: 150px;
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border: 1px solid #dcdcde;
+  background: #fff;
+}
+
+.pwss-field .pwss-field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.pwss-field .pwss-term-checklist label,
+.pwss-custom-list .pwss-field-check label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+
+.pwss-term-checklist li {
+  margin: 0 0 4px;
+  padding-left: calc(var(--pwss-depth, 0) * 18px);
+}
+
+.pwss-field textarea {
+  width: 100%;
+}
+
+.pwss-field-description {
+  margin: 4px 0 0;
+  color: #646970;
+  font-size: 12px;
+}
+
+.pwss-field-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.pwss-field-inline[hidden],
+.pwss-link-current[hidden] {
+  display: none;
+}
+
+.pwss-link-results {
+  max-height: 200px;
+  margin: 8px 0 0;
+  overflow-y: auto;
+  border: 1px solid #c3c4c7;
+}
+
+.pwss-link-results:empty {
+  display: none;
+}
+
+.pwss-link-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.pwss-link-result:hover,
+.pwss-link-result:focus {
+  background: #f0f0f1;
+  outline: none;
+}
+
+.pwss-link-result[aria-selected="true"] {
+  background: var(--wp-admin-theme-color, #2271b1);
+  color: #fff;
+}
+
+.pwss-link-result.is-empty {
+  color: #646970;
+  cursor: default;
+}
+
+.pwss-link-current {
+  margin: 0 0 12px;
+  color: #646970;
+}
+
+.pwss-field-check label {
+  display: block;
+}
+
+.pwss-field-check label + label {
+  margin-top: 4px;
+}

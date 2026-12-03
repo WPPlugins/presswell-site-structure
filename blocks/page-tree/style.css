@@ -1,0 +1,23 @@
+/* Page Tree block: a nested list, indented per level. */
+.pwss-page-tree__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwss-page-tree__list .pwss-page-tree__list {
+  padding-left: 1em;
+}
+
+.pwss-page-tree__item {
+  margin: 0.25em 0;
+}
+
+.pwss-page-tree__parent {
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+.pwss-page-tree .is-current > a {
+  font-weight: 600;
+}

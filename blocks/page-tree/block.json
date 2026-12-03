@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "presswell/page-tree",
+  "title": "Page Tree",
+  "category": "theme",
+  "description": "A section menu, a page's children, or a site map, following the page tree, with the current page marked.",
+  "keywords": [ "section", "subpages", "sidebar", "site map", "navigation" ],
+  "textdomain": "presswell-site-structure",
+  "attributes": {
+    "source": { "type": "string", "default": "section" },
+    "postType": { "type": "string", "default": "page" },
+    "pageId": { "type": "number", "default": 0 },
+    "depth": { "type": "number", "default": 0 },
+    "expand": { "type": "string", "default": "all" },
+    "showParent": { "type": "boolean", "default": true },
+    "useNavLabels": { "type": "boolean", "default": true },
+    "excludeNavHidden": { "type": "boolean", "default": true },
+    "label": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true, "lineHeight": true },
+    "color": { "text": true, "background": true, "link": true }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css"
+}

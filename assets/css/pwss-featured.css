@@ -1,0 +1,61 @@
+/* Featured posts: the star column in post lists, and the star in tree rows. */
+
+.wp-list-table .column-pwss_featured {
+  width: 2.5em;
+  text-align: center;
+}
+
+.wp-list-table th.column-pwss_featured .dashicons {
+  color: #8c8f94;
+}
+
+.pwss-featured-toggle {
+  color: #8c8f94;
+  cursor: pointer;
+}
+
+.pwss-featured-toggle[aria-pressed="true"],
+.column-pwss_featured > .dashicons-star-filled {
+  color: var(--wp-admin-theme-color);
+}
+
+.pwss-featured-toggle:hover,
+.pwss-featured-toggle:focus {
+  color: var(--wp-admin-theme-color-darker-20);
+}
+
+.pwss-featured-toggle:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.pwss-featured-notice {
+  margin: 12px 0;
+}
+
+.pwss-tree .pwss-row-icon-star-filled {
+  color: var(--wp-admin-theme-color);
+}
+
+.pwss-row-button-featured[aria-pressed="true"],
+.pwss-row-button-featured[aria-pressed="true"]:hover {
+  color: var(--wp-admin-theme-color);
+}
+
+/* Every row on the Featured screen is featured; "Remove from featured" is in its menu. */
+.pwss-featured-wrap .pwss-row-icon-star-filled,
+.pwss-featured-wrap .pwss-row-button-featured {
+  display: none;
+}
+
+.pwss-featured-classic .dashicons {
+  color: var(--wp-admin-theme-color);
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  vertical-align: text-bottom;
+}
+
+.pwss-featured-help {
+  margin-top: 12px;
+}

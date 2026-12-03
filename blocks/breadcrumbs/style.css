@@ -1,0 +1,15 @@
+/* Breadcrumbs block and pwss_breadcrumbs(): one row that wraps. */
+.pwss-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwss-breadcrumbs li {
+  display: inline-flex;
+  gap: 0.5em;
+  margin: 0;
+}

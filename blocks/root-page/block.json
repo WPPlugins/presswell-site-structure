@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "presswell/root-page",
+  "title": "Root Page",
+  "category": "theme",
+  "description": "The root page of the post type being shown: put Post Title, Post Content, or Featured Image inside to head an archive with its page.",
+  "keywords": [ "archive", "intro", "landing", "root" ],
+  "textdomain": "presswell-site-structure",
+  "attributes": {
+    "postType": { "type": "string", "default": "" },
+    "tagName": { "type": "string", "default": "div" }
+  },
+  "usesContext": [ "templateSlug" ],
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "layout": true,
+    "spacing": { "margin": true, "padding": true, "blockGap": true },
+    "color": { "text": true, "background": true, "link": true }
+  },
+  "editorScript": "file:./editor.js"
+}

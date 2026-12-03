@@ -1,0 +1,27 @@
+/* Previous / Next Page block: previous on the left, next on the right. */
+.pwss-page-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.pwss-page-navigation a {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+  text-decoration: none;
+}
+
+.pwss-page-navigation__next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pwss-page-navigation__label {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.pwss-page-navigation__title {
+  text-decoration: underline;
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "presswell/page-navigation",
+  "title": "Previous / Next Page",
+  "category": "theme",
+  "description": "Links to the pages before and after this one in the page tree, for guides and multi-page sections.",
+  "keywords": [ "previous", "next", "pagination", "sibling", "guide" ],
+  "textdomain": "presswell-site-structure",
+  "attributes": {
+    "scope": { "type": "string", "default": "siblings" },
+    "showTitles": { "type": "boolean", "default": true },
+    "previousLabel": { "type": "string", "default": "" },
+    "nextLabel": { "type": "string", "default": "" },
+    "useNavLabels": { "type": "boolean", "default": true },
+    "excludeNavHidden": { "type": "boolean", "default": true }
+  },
+  "usesContext": [ "postId", "postType" ],
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true, "lineHeight": true },
+    "color": { "text": true, "background": true, "link": true }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css"
+}

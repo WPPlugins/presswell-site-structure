@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "presswell/breadcrumbs",
+  "title": "Breadcrumbs",
+  "category": "theme",
+  "description": "A breadcrumb trail for the current page, following the site structure.",
+  "keywords": [ "breadcrumb", "trail", "navigation" ],
+  "textdomain": "presswell-site-structure",
+  "attributes": {
+    "separator": { "type": "string" },
+    "showHome": { "type": "boolean" },
+    "homeLabel": { "type": "string", "default": "" },
+    "showCurrent": { "type": "boolean", "default": true },
+    "linkCurrent": { "type": "boolean" }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "margin": true, "padding": true },
+    "typography": { "fontSize": true, "lineHeight": true },
+    "color": { "text": true, "background": true, "link": true }
+  },
+  "editorScript": "file:./editor.js",
+  "style": "file:./style.css"
+}
